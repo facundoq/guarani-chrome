@@ -7,13 +7,22 @@ import {
   Left,
   Right,
 } from "../utils/utils";
-import { parseCSV, CSVData, CSVHeader, CSV, CSVRow } from "./csv";
+import {
+  parseCSV,
+  CSVData,
+  CSVHeader,
+  CSV,
+  CSVRow,
+  COMMA_SEPARATOR_WARNING,
+  hasMoreThanOneCommaPerLine,
+} from "./csv";
 
 export abstract class CSVConfig {
   public abstract id:string;
   public abstract dataColumns: string[];
   public abstract keyColumns: string[];
-  public abstract csvSeparator: string;
+  public requiredColumns: string[] = ["dni"];
+  public abstract csvSeparators: string[];
   public abstract values: { [key: string]: { [key: string]: string } };
 }
 
@@ -47,13 +56,16 @@ export class AutofillParser {
 
   parse(data:string): CSVParseResult {
     
-    const parseResult = parseCSV(data, this.config.csvSeparator, true);
+    const parseResult = parseCSV(data, this.config.csvSeparators, true);
     
     if (parseResult.isLeft()){return parseResult}
 
     const csv = parseResult.get() as CSV
     const keyColumnsPresent = intersection(this.config.keyColumns, csv.header);
     if (keyColumnsPresent.length === 0) {
+      if (hasMoreThanOneCommaPerLine(data)) {
+        return new Left(COMMA_SEPARATOR_WARNING);
+      }
       return new Left(
         `El CSV no contiene ninguna de las columnas necesarias para identificar estudiantes. \n - Columnas de identificación: ${this.config.keyColumns}. \n - Columnas del csv: ${csv.header}`
       );
@@ -65,6 +77,9 @@ export class AutofillParser {
     );
 
     if (dataColumnsPresent.length === 0) {
+      if (hasMoreThanOneCommaPerLine(data)) {
+        return new Left(COMMA_SEPARATOR_WARNING);
+      }
       return new Left(
         `El CSV no contiene ninguna columna de datos relevante para el llenado. \n - Columnas de datos: ${this.config.dataColumns}.\n - Columnas del csv: ${csv.header}`
       );
@@ -85,7 +100,7 @@ export class AutofillParser {
             `La columna ${key} contiene valores inválidos. Valores válidos: ${validValues}.\n Filas con valores inválidos:\n${printAutofillData(
               rowsWithErrors,
               csv.header,
-              this.config.csvSeparator
+              csv.separator
             )}`
           );
         }

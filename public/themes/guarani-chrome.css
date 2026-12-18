@@ -1,7 +1,29 @@
+#autofillBar{
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    clear: both;
+}
+
 #autofillControlsContainer{
-    float:right;
-    padding-top: 10px;
-    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+#autofillStatsRow,
+#autofillButtonsRow,
+#statsUI{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+#autofillConfigContainer{
+    margin-top: 10px;
 }
 
 #autofillConfig{
@@ -33,10 +55,49 @@
     width:24px;
 }
 #autofillResult{
-    cursor: text;
     width: 100%;
-    min-height: 150px;
-    overflow-y: scroll;
+    min-height: 80px;
+    max-height: 260px;
+    overflow: auto;
+    border: 1px solid gray;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#autofillResultTable{
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+#autofillResultTable thead th{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+#autofillResultTable thead th[title]{
+    cursor: help;
+}
+
+#autofillResultTable td.autofill-status-cell{
+    text-align: center;
+}
+
+#autofillResultTable td.autofill-status-name{
+    font-size: 1.2em;
+    line-height: 1;
+    font-weight: bold;
+}
+
+.autofill-result-error{
+    margin: 0;
+    padding: 8px;
+    white-space: pre-wrap;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
 }
 
 #autofillContainer{
@@ -46,19 +107,89 @@
     align-items: flex-end;
 }
 
-    
-#autofillResult{
-    width:100%;
-}
-
 .progressUI{
-    margin-right: 10px;
     border:2px solid gray;
-    padding:5px 5px;
+    padding:4px 8px;
     border-radius: 5px;
 
 }
 
 #statsUILabel{
     display:inline;
+    font-weight: bold;
+    margin: 0 4px 0 0;
+}
+
+#autofillFileUploadContainer{
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#autofillFileName{
+    font-size: 0.9em;
+    opacity: 0.85;
+}
+
+#autofillColumnLegend,
+#autofillColumnsHelp{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 6px 0;
+    font-size: 0.85em;
+}
+
+.autofill-legend-item{
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid gray;
+}
+
+.autofill-columns-help-title{
+    font-weight: bold;
+}
+
+#autofillOverwrite{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 4px;
+    border: 2px solid gray;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+#autofillOverwrite label{
+    margin: 0;
+    cursor: help;
+}
+
+#autofillOverwriteCheckbox{
+    margin: 0;
+}
+
+#autofillMatchMode{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#autofillMatchMode label{
+    margin: 0;
+    cursor: help;
+}
+
+#autofillMatchModeSelect{
+    margin: 0;
+    width: auto;
+}
+
+#autofillMatchModeHint{
+    font-size: 0.85em;
+    opacity: 0.9;
 }

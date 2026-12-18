@@ -51,14 +51,17 @@ export abstract class Student {
     return this.row.querySelector(Student.elementSelectors.dni) as HTMLSpanElement
   }
 
-  get dni(): string { return this.dniElement.innerText.split(" ")[1] }
+  get dni(): string {
+    const text = (this.dniElement?.innerText ?? this.dniElement?.textContent ?? "").trim();
+    return text.split(/\s+/)[1] ?? "";
+  }
 
   get nombreElement(): HTMLSpanElement {
     return this.row.querySelector(Student.elementSelectors.nombre) as HTMLSpanElement
   }
 
   get nombre(): string {
-    return this.nombreElement.innerText;
+    return (this.nombreElement?.innerText ?? this.nombreElement?.textContent ?? "").trim();
   }
 
   get fechaElement(): HTMLInputElement {
@@ -118,6 +121,22 @@ export abstract class Student {
     this.setStudentClass("modifiedStudent");
     this.addEmojiStudent("✏️");
     this.addToStudentTitle("ha sido editado automáticamente");
+  }
+  markNameMatchedStudent(wasEmpty = true) {
+    this.setStudentClass("nameMatchedStudent");
+    this.addColoredIndicator("●", "#9acd32");
+    const action = wasEmpty ? "completado" : "editado";
+    this.addToStudentTitle(
+      `ha sido ${action} por coincidencia aproximada de nombre (revisar)`
+    );
+  }
+  addColoredIndicator(symbol: string, color: string) {
+    const span = document.createElement("span");
+    span.className = "name-match-indicator";
+    span.style.color = color;
+    span.style.fontWeight = "bold";
+    span.textContent = symbol;
+    this.emojiElement.appendChild(span);
   }
   markUnmatchedStudent(matches) {
     this.setStudentClass("unmatchedStudent");

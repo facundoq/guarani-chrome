@@ -1,4 +1,4 @@
-import { Settings } from "../settings";
+import { MatchMode, Settings } from "../settings";
 import { Either, Left, Optional, Right } from "../utils/utils";
 import { fromHTML } from "../utils/dom_utils";
 import { CSV, CSVData, CSVRow } from "../input/csv";
@@ -7,17 +7,60 @@ import {CSVCursadaConfig} from "../input/CSVCursadaConfig"
 import { AutofillParser } from "../input/parser";
 import { Student } from "../guarani/Student";
 import { StudentFinal } from "../guarani/StudentFinal";
+import { matchStudentByName } from "./name_matcher";
 
-function dniMatcher(student: StudentCursada, data: CSV) {
-  const matches = data.rows.filter((s) => s.get("dni") == student.dni);
+export type MatchMethod = "dni" | "name";
+
+export interface StudentMatch {
+  row: CSVRow;
+  matchedBy: MatchMethod;
+}
+
+export type StudentMatcher = (
+  student: Student,
+  data: CSV
+) => Either<CSVRow[], StudentMatch>;
+
+export function dniMatcher(student: Student, data: CSV): Either<CSVRow[], StudentMatch> {
+  const studentDni = (student.dni ?? "").trim();
+  if (studentDni === "") {
+    return new Left([]);
+  }
+  const matches = data.rows.filter((s) => (s.get("dni") ?? "").trim() === studentDni);
 
   if (matches.length === 1) {
-    return new Right(matches[0]);
+    return new Right<StudentMatch>({ row: matches[0], matchedBy: "dni" });
   } else {
     return new Left(matches);
   }
 }
 
+export function nameMatcher(student: Student, data: CSV): Either<CSVRow[], StudentMatch> {
+  return matchStudentByName(student.nombre, data).map((row: CSVRow) => ({
+    row,
+    matchedBy: "name" as MatchMethod,
+  }));
+}
+
+export function createStudentMatcher(matchMode: MatchMode): StudentMatcher {
+  if (matchMode === "dni_then_name") {
+    return (student: Student, data: CSV) => {
+      const byDni = dniMatcher(student, data);
+      if (byDni.isRight()) {
+        return byDni;
+      }
+      return nameMatcher(student, data);
+    };
+  }
+  return dniMatcher;
+}
+
+
+export interface AutofillResult {
+  unmatched: string[];
+  filledCount: number;
+  nameMatchedCount: number;
+}
 
 export abstract class BaseAutofill{
   constructor(public parser:AutofillParser,public subjectName:string){
@@ -36,10 +79,12 @@ export abstract class BaseAutofill{
     rowsElement: HTMLElement[],
     autofillData: CSV,
     overwrite: boolean,
-    matcher: CallableFunction = dniMatcher
-  ) {
+    matcher: StudentMatcher = dniMatcher
+  ): AutofillResult {
     const students = this.getStudents(rowsElement)
     const unmatched = [];
+    let filledCount = 0;
+    let nameMatchedCount = 0;
     for (let student of students) {
       const studentFormEmpty = student.isEmpty;
       if (!overwrite && !studentFormEmpty) {
@@ -48,9 +93,13 @@ export abstract class BaseAutofill{
       }
 
       const studentDataResult = matcher(student, autofillData);
-      studentDataResult.doRight((studentData) => {
-        this.autofillStudent(student, studentData);
-        if (studentFormEmpty) {
+      studentDataResult.doRight((match: StudentMatch) => {
+        this.autofillStudent(student, match.row);
+        filledCount++;
+        if (match.matchedBy === "name") {
+          nameMatchedCount++;
+          student.markNameMatchedStudent(studentFormEmpty);
+        } else if (studentFormEmpty) {
           student.markFilledStudent();
         } else {
           student.markOverwrittenStudent();
@@ -65,7 +114,7 @@ export abstract class BaseAutofill{
         }
       });
     }
-    return unmatched;
+    return { unmatched, filledCount, nameMatchedCount };
   }
 
   autofillStudent(student:Student, studentData:CSVRow) {
@@ -74,6 +123,9 @@ export abstract class BaseAutofill{
         const autofillValue = this.convertValues(studentData.get(column), column);
         const element = student.getFillableFieldElement(column)
         element.value = autofillValue;
+        if (element.dataset && "valorOriginal" in element.dataset) {
+          element.classList.toggle("js-modificado", element.value !== element.dataset.valorOriginal);
+        }
         var event = new Event("change");
         element.dispatchEvent(event);
       }

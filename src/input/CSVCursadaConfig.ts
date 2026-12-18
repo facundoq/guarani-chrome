@@ -3,8 +3,8 @@ import { CSVConfig } from "./parser"
 export class CSVCursadaConfig extends CSVConfig{
     id = "cursada"
     dataColumns= ["fecha", "condicion", "nota", "resultado"]
-    keyColumns= ["dni", "nombre"]
-    csvSeparator= ";"
+    keyColumns= ["dni", "alumno", "nombre"]
+    csvSeparators= [";", "\t"]
     values={
       nota: {
         "U": "U",

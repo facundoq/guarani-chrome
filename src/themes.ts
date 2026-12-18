@@ -25,18 +25,20 @@ class ThemesUI extends UI{
     constructor(public themes:Map<string,HTMLLinkElement>,public settings:Settings){
         super()
         this.root.value = settings.theme
-        this.root.addEventListener('change', (event) => this.updateTheme())
-        this.updateTheme()
+        this.root.addEventListener('change', (event) => this.updateTheme(true))
+        this.updateTheme(false)
         
 
         
     }
 
-    updateTheme(){
+    updateTheme(persist = true){
         const newTheme = this.root.value
         console.log(`GUARANI-CHROME: Changing theme to "${newTheme}"`)
-        this.settings.theme=newTheme
-        this.settings.save()
+        if (persist) {
+            this.settings.theme=newTheme
+            this.settings.saveTheme()
+        }
         //disable all themes
         this.themes.forEach((v,k) => v.disabled = true)
         //enable just this one

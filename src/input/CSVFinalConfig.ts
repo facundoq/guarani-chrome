@@ -3,8 +3,8 @@ import { CSVConfig } from "./parser"
 export class CSVFinalConfig extends CSVConfig{
     id = "final"
     dataColumns= ["fecha","nota", "resultado"]
-    keyColumns= ["dni", "nombre"]
-    csvSeparator= ";"
+    keyColumns= ["dni", "alumno", "nombre"]
+    csvSeparators= [";", "\t"]
     values={
       nota: {
         "0": "0",

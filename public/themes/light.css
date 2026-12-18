@@ -17,3 +17,57 @@ body{
 #autofillControlsContainer,#autofillBar{
     background-color: #DDDDDD;
 }
+
+.nameMatchedStudent,
+.table-striped tbody > tr.nameMatchedStudent > td {
+    background-color: #d9f28b !important;
+}
+
+#autofillResultTable thead th{
+    background-color: #f0e0c8;
+    color: black;
+}
+
+#autofillResultTable tbody tr:nth-child(odd){
+    background-color: #ffffff;
+}
+
+#autofillResultTable tbody tr:nth-child(even){
+    background-color: #f7f2e8;
+}
+
+#autofillResultTable thead th.autofill-col-required,
+.autofill-legend-item.autofill-col-required{
+    background-color: #bfe6ca;
+    color: #0f3d1c;
+}
+
+#autofillResultTable thead th.autofill-col-optional,
+.autofill-legend-item.autofill-col-optional{
+    background-color: #c7dfff;
+    color: #0d3366;
+}
+
+#autofillResultTable thead th.autofill-col-unused,
+.autofill-legend-item.autofill-col-unused{
+    background-color: #e3e3e3;
+    color: #666666;
+}
+
+#autofillResultTable tbody td.autofill-col-required{
+    background-color: #e6f6ea;
+}
+
+#autofillResultTable tbody td.autofill-col-optional{
+    background-color: #eaf3ff;
+}
+
+#autofillResultTable tbody td.autofill-col-unused{
+    background-color: #f3f3f3;
+    color: #7a7a7a;
+}
+
+#autofillResultTable tbody td.autofill-status-name{
+    color: #6f9e00;
+    background-color: #ecf8c5;
+}

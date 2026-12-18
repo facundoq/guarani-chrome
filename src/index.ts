@@ -11,6 +11,7 @@ import { AutofillParser } from "./input/parser";
 import { CSVCursadaConfig } from "./input/CSVCursadaConfig";
 import { CSVFinalConfig } from "./input/CSVFinalConfig";
 import { ColumnStatusUI } from "./autofill_ui/autofill_status_ui";
+import { enablePaginationFullReload } from "./pagination_reload";
 
 enum PageType {
     Cursada,
@@ -86,7 +87,7 @@ function addPageSpecificUI(settings: Settings) {
 
     switch (detectPageTypeByURL()) {
         case PageType.Cursada: {
-
+            enablePaginationFullReload();
             when_form_renglones_ready((form_renglones) => {
                 const table = form_renglones.children[1]
                 const table_body = table.children[1] as HTMLTableElement
@@ -102,6 +103,7 @@ function addPageSpecificUI(settings: Settings) {
             break;
         }
         case PageType.Final: {
+            enablePaginationFullReload();
             when_form_renglones_ready((form_renglones) => {
                 const table = form_renglones.children[1]
                 const table_body = table.children[1] as HTMLTableElement

@@ -50,6 +50,11 @@ form .g3-form-form {
     background-color: rgb(78, 110, 2)
 }
 
+.nameMatchedStudent,
+.table-striped tbody > tr.nameMatchedStudent > td {
+    background-color: #5b7310 !important;
+}
+
 .unmatchedStudent {
     background-color: rgb(69, 18, 18)
 }
@@ -57,4 +62,53 @@ form .g3-form-form {
 
 #autofillControlsContainer,#autofillBar{
     background-color: #444444;
+}
+
+#autofillResultTable thead th{
+    background-color: #2b2b2b;
+    color: white;
+}
+
+#autofillResultTable tbody tr:nth-child(odd){
+    background-color: #111111;
+}
+
+#autofillResultTable tbody tr:nth-child(even){
+    background-color: #1d1d1d;
+}
+
+#autofillResultTable thead th.autofill-col-required,
+.autofill-legend-item.autofill-col-required{
+    background-color: #1f5130;
+    color: #e6ffed;
+}
+
+#autofillResultTable thead th.autofill-col-optional,
+.autofill-legend-item.autofill-col-optional{
+    background-color: #1d426b;
+    color: #e6f2ff;
+}
+
+#autofillResultTable thead th.autofill-col-unused,
+.autofill-legend-item.autofill-col-unused{
+    background-color: #3a3a3a;
+    color: #a8a8a8;
+}
+
+#autofillResultTable tbody td.autofill-col-required{
+    background-color: rgba(46, 160, 67, 0.22);
+}
+
+#autofillResultTable tbody td.autofill-col-optional{
+    background-color: rgba(56, 139, 253, 0.20);
+}
+
+#autofillResultTable tbody td.autofill-col-unused{
+    background-color: #181818;
+    color: #8c8c8c;
+}
+
+#autofillResultTable tbody td.autofill-status-name{
+    color: #b5e61d;
+    background-color: rgba(154, 205, 50, 0.22);
 }
